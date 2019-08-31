@@ -12,4 +12,4 @@
      * [Single File](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filepickergetfile)
      * [Multi File path](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filepickergetmultifilepath)
      * [Multi File list](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filepickergetmultifile)
-4. [Example App](https://github.com/miguelpruivo/flutter_file_picker/blob/master/example/lib/main.dart)
+4. [Example App](https://github.com/miguelpruivo/flutter_file_picker/blob/master/example/lib/src/main.dart)
