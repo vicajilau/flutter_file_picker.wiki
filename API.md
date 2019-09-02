@@ -1,10 +1,13 @@
 ## Filters
 All the paths can be filtered using one of the following **enumerations**:
- * `FileType.ANY` - Will let you pick all available files.
-  * `FileType.CUSTOM` - Will let you pick a single path for the extension matching the `fileExtension` provided.
-  * `FileType.IMAGE` - Will let you pick a single image file. Opens gallery on iOS.
-  * `FileType.VIDEO` - WIll let you pick a single video file. Opens gallery on iOS.
-  * `FileType.AUDIO` - Will let you pick a single audio file. Opens music on iOS. Note that DRM protected files won't provide a path, `null` will be returned instead. 
+
+| Filter       |            Description               |
+|--------------|--------------------------------------|
+|`FileType.ANY`|Will let you pick all available files.|
+|`FileType.CUSTOM`|Will let you pick a single path for the extension matching the `fileExtension` provided.|
+|`FileType.IMAGE`| Will let you pick a single image file. Opens gallery on iOS.|
+|`FileType.VIDEO` | WIll let you pick a single video file. Opens gallery on iOS.|
+|`FileType.AUDIO` | Will let you pick a single audio file. Opens music on iOS. Note that DRM protected files| won't provide a path, `null` will be returned instead. 
 
 ## Methods
 #### `FilePicker.getFilePath()`
