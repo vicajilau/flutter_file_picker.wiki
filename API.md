@@ -3,11 +3,11 @@ All the paths can be filtered using one of the following **enumerations**:
 
 | Filter       |            Description               |
 |--------------|--------------------------------------|
-|`FileType.ANY`|Will let you pick all available files.|
-|`FileType.CUSTOM`|Will let you pick a single path for the extension matching the `fileExtension` provided.|
-|`FileType.IMAGE`| Will let you pick a single image file. Opens gallery on iOS.|
-|`FileType.VIDEO` | WIll let you pick a single video file. Opens gallery on iOS.|
-|`FileType.AUDIO` | Will let you pick a single audio file. Opens music on iOS. Note that DRM protected files won't provide a path, `null` will be returned instead. |
+|`FileType.any`|Will let you pick all available files.|
+|`FileType.custom`|Will let you pick a single path for the extension matching the `fileExtension` provided.|
+|`FileType.image`| Will let you pick a single image file. Opens gallery on iOS.|
+|`FileType.video` | Will let you pick a single video file. Opens gallery on iOS.|
+|`FileType.audio` | Will let you pick a single audio file. Opens music on iOS. Note that DRM protected files won't provide a path, `null` will be returned instead. |
 
 ## Methods
 #### `FilePicker.getFilePath()`
@@ -20,10 +20,10 @@ Will let you pick a **single** file. This receives two optional parameters: the 
 String filePath;
 
 // Will let you pick one file path, from all extensions
-filePath = await FilePicker.getFilePath(type: FileType.ANY);
+filePath = await FilePicker.getFilePath(type: FileType.any);
 
 // Will filter and only let you pick files with svg extension
-filePath = await FilePicker.getFilePath(type: FileType.CUSTOM, fileExtension: 'svg'); 
+filePath = await FilePicker.getFilePath(type: FileType.custom, fileExtension: 'svg'); 
 ```
 ***
 #### `FilePicker.getMultiFilePath()`
@@ -44,7 +44,7 @@ filePaths = await FilePicker.getMultiFilePath();
 filePaths = await FilePicker.getMultiFilePath(fileExtension: 'pdf');
 
 // Will let you pick multiple image files at once
-filePaths = await FilePicker.getMultiFilePath(type: FileType.IMAGE); 
+filePaths = await FilePicker.getMultiFilePath(type: FileType.image); 
 
 List<String> allNames = filePaths.keys; // List of all file names
 List<String> allPaths = filePaths.values; // List of all paths
@@ -57,7 +57,7 @@ A helper method that wraps your single file path pick into a `File`.
 #### Usage example
 ```
 // Will return a File object directly from the selected file
-File file = await FilePicker.getFile(type: FileType.ANY);
+File file = await FilePicker.getFile(type: FileType.any);
 ```
 ***
 #### `FilePicker.getMultiFile()`
@@ -66,5 +66,5 @@ Similar to the last, it's a helper method that wraps all the picked files, into 
 #### Usage example
 ```
 // Will return a List<File> object directly from the selected files
-List<File> files = await FilePicker.getMultiFile(type: FileType.ANY);
+List<File> files = await FilePicker.getMultiFile(type: FileType.any);
 ```
