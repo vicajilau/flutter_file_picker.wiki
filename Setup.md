@@ -1,5 +1,14 @@
 ## <img src="https://image.flaticon.com/icons/png/512/61/61120.png" width="20"/>  Android 
-All set. You are good to go. 
+### ⚠ Android Q (10) - API 29 or above
+Because `file_picker` currently doesn't support scoped storage, you'll need to set `requestLegacyExternalStorage` to `true` on your `AndroidManifest.xml` file, under `<application>`, just like so:
+```
+<application
+        android:name="your app bundle"
+        android:label="your app name"
+        android:requestLegacyExternalStorage="true" 
+        android:icon="@mipmap/ic_launcher">
+  ...
+```
 
 ##  <img src="https://icon-library.net/images/ios-icon/ios-icon-1.jpg" width="20"/>  iOS
 Based on the location of the files that you are willing to pick paths, you may need to add some keys to your iOS app's _Info.plist_ file, located in `<project root>/ios/Runner/Info.plist`:
