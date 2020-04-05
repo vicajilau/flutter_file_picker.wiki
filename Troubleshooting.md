@@ -1,1 +1,22 @@
-TODO
+# Android 
+### Issue:
+- If for some reason when picking you receive an error telling that permissions are already being request, picker is already active or similar;
+- If your project fails building due to dependencies missing. Typically this happens with `import androidx.lifecycle.DefaultLifecycleObserver;` being not recognized.
+### Possible solution:
+Lately, there have been reports that projects that were started prior to Android V2 embedded, may need to update some properties in order to seamless support updated plugins.
+
+Referring to [EdwynZN](https://github.com/Baseflow/flutter-permission-handler/issues/84#issuecomment-603046729) answer on flutter permission handler plugin, [following the official instructions](https://github.com/flutter/flutter/wiki/Upgrading-pre-1.12-Android-projects) to upgrade pre 1.12 Android projects, seem to fix.
+
+Basically if your Android project `MainActivity.java` or kt is using _io.flutter.app.FlutterActivity_ or your `AndroidManifest.xml` is using _io.flutter.app.FlutterActivity_ or have
+```
+<meta-data
+    android:name="io.flutter.app.android.SplashScreenUntilFirstFrame"
+     android:value="true" />
+```
+you'll need to update your Flutter project in order to work with the new Android plugin type system.
+
+# iOS
+### Issue:
+I can't select multiple pictures/videos from gallery.
+### Possible solution:
+Despite being mentioned on the Wiki, I often see people opening issues for this. That's currently a plugin limitation and will soon be added. On iOS multiple file picking will work _only_ with Files app.
