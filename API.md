@@ -14,6 +14,8 @@ All the paths can be filtered using one of the following **enumerations**:
 
 Will let you pick a **single** file. This receives two optional parameters: the `fileType` for specifying the type of the picker and a `fileExtension` parameter to filter selectable files.
 
+>_**NOTE:** You _must_ use `FileType.custom` when providing `allowedExtensions`, else it will throw an exception._
+
 #### Usage example
 
 ```
@@ -25,7 +27,6 @@ filePath = await FilePicker.getFilePath(type: FileType.any);
 // Will filter and only let you pick files with svg and pdf extension
 filePath = await FilePicker.getFilePath(type: FileType.custom, allowedExtensions: ['svg', 'pdf']); 
 ```
->_**NOTE:** You _must_ use `FileType.custom` when providing `allowedExtensions`, else it will throw an exception._
 ***
 #### `FilePicker.getMultiFilePath()`
 
