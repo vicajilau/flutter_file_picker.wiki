@@ -4,7 +4,7 @@ All the paths can be filtered using one of the following **enumerations**:
 | Filter       |            Description               |
 |--------------|--------------------------------------|
 |`FileType.any`|Will let you pick all available files.|
-|`FileType.custom`|Will let you pick a single path for the extension matching the `fileExtension` provided.|
+|`FileType.custom`|Will let you pick a single path for the extension matching the `allowedExtensions` provided.|
 |`FileType.image`| Will let you pick a single image file. Opens gallery on iOS.|
 |`FileType.video` | Will let you pick a single video file. Opens gallery on iOS.|
 |`FileType.audio` | Will let you pick a single audio file. Opens music on iOS. Note that DRM protected files won't provide a path, `null` will be returned instead. |
@@ -22,16 +22,17 @@ String filePath;
 // Will let you pick one file path, from all extensions
 filePath = await FilePicker.getFilePath(type: FileType.any);
 
-// Will filter and only let you pick files with svg extension
-filePath = await FilePicker.getFilePath(type: FileType.custom, fileExtension: 'svg'); 
+// Will filter and only let you pick files with svg and pdf extension
+filePath = await FilePicker.getFilePath(type: FileType.custom, allowedExtensions: ['svg', 'pdf']); 
 ```
+>_**NOTE:** You _must_ use `FileType.custom` when providing `allowedExtensions`, else it will throw an exception._
 ***
 #### `FilePicker.getMultiFilePath()`
 
 Will let you select **multiple** files and retrieve its path at once. Optionally you can provide a `fileExtension` parameter to filter the allowed selectable files.
 Will return a `Map<String,String>` with the files name (`key`) and corresponding path (`value`) of all selected files. 
-Picking multiple paths from iOS gallery (image and video) aren't currently supported. 
 
+>_**NOTE:** Picking multiple paths from iOS gallery (image and video) aren't currently supported._
 #### Usage example
 
 ```
@@ -41,7 +42,7 @@ Map<String,String> filesPaths;
 filePaths = await FilePicker.getMultiFilePath();
 
 // Will let you pick multiple pdf files at once
-filePaths = await FilePicker.getMultiFilePath(fileExtension: 'pdf');
+filePaths = await FilePicker.getMultiFilePath(allowedExtensions: ['pdf']);
 
 // Will let you pick multiple image files at once
 filePaths = await FilePicker.getMultiFilePath(type: FileType.image); 
