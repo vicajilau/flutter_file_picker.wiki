@@ -11,6 +11,13 @@ Because `file_picker` currently doesn't support scoped storage, you'll need to s
 ```
 
 ##  <img src="https://icon-library.net/images/ios-icon/ios-icon-1.jpg" width="20"/>  iOS
+Since `1.7.0` sub-dependencies, you will need to set your iOS minimum project version to 10.0 and add the `use_frameworks!` to your `<project root>/ios/Podfile`.
+```
+target 'Runner' do
+  use_frameworks!
+```
+
+### Optional permissions
 Based on the location of the files that you are willing to pick paths, you may need to add some keys to your iOS app's _Info.plist_ file, located in `<project root>/ios/Runner/Info.plist`:
 
 * **_UIBackgroundModes_** with the **_fetch_** and **_remote-notifications_** keys - Required if you'll be using the `FileType.any` or `FileType.custom`. Describe why your app needs to access background taks, such downloading files (from cloud services). This is called _Required background modes_, with the keys _App download content from network_ and _App downloads content in response to push notifications_ respectively in the visual editor (since both methods aren't actually overriden, not adding this property/keys may only display a warning, but shouldn't prevent its correct usage).
