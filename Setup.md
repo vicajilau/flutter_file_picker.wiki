@@ -11,7 +11,7 @@ Because `file_picker` currently doesn't support scoped storage, you'll need to s
 ```
 
 ##  <img src="https://icon-library.net/images/ios-icon/ios-icon-1.jpg" width="20"/>  iOS
-Since `1.7.0` sub-dependencies, you will need to set your iOS minimum project version to 10.0 and add the `use_frameworks!` to your `<project root>/ios/Podfile`.
+Since `1.7.0` sub-dependencies, you will need to add `use_frameworks!` to your `<project root>/ios/Podfile`.
 ```
 target 'Runner' do
   use_frameworks!
