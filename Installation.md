@@ -5,5 +5,5 @@ Add  the latest *file_picker*  as a dependency in [your pubspec.yaml file](https
  </a>
 
 ```
-file_picker: ^1.6.0
+file_picker: ^1.7.1
 ```
