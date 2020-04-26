@@ -33,7 +33,8 @@ filePath = await FilePicker.getFilePath(type: FileType.custom, allowedExtensions
 Will let you select **multiple** files and retrieve its path at once. Optionally you can provide a `fileExtension` parameter to filter the allowed selectable files.
 Will return a `Map<String,String>` with the files name (`key`) and corresponding path (`value`) of all selected files. 
 
->_**NOTE:** Picking multiple paths from iOS gallery (video) isn't currently supported. Thus, Files app will be opened when using `FileType.video` with any of the `getMulti` methods._ 
+>_**NOTE:** Picking multiple paths from iOS gallery uses [DKImagePickerController](https://github.com/zhangao0086/DKImagePickerController), thus, any issue directly related to the picker when picking multiple files from gallery, should be open there._
+
 #### Usage example
 
 ```
