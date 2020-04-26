@@ -29,6 +29,6 @@ android.enableJetifier=true
 ```
 # iOS
 ### Issue:
-I can't select multiple pictures/videos from gallery.
+I have an issue while picking multiple files from Photos app (gallery)
 ### Possible solution:
-Despite being mentioned on the Wiki, I often see people opening issues for this. That's currently a plugin limitation and will soon be added. On iOS multiple file picking will work _only_ with Files app.
+This plugin uses [DKImagePickerController](https://github.com/zhangao0086/DKImagePickerController) as sub-dependency for multi picks on Photos app because `ImagePickerController` from iOS SDK doesn't allow it. Thus, any issue directly related to it, should be filed on its official repo.
