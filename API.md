@@ -4,10 +4,11 @@ All the paths can be filtered using one of the following **enumerations**:
 | Filter       |            Description               |
 |--------------|--------------------------------------|
 |`FileType.any`|Will let you pick all available files.|
-|`FileType.custom`|Will let you pick a single path for the extension matching the `allowedExtensions` provided.|
-|`FileType.image`| Will let you pick a single image file. Opens gallery on iOS.|
-|`FileType.video` | Will let you pick a single video file. Opens gallery on iOS.|
-|`FileType.audio` | Will let you pick a single audio file. Opens music on iOS. Note that DRM protected files won't provide a path, `null` will be returned instead. |
+|`FileType.custom`|Will let you pick a path for the extension matching the `allowedExtensions` provided.|
+|`FileType.image`| Will let you pick an image file. Opens gallery (Photos app) on iOS.|
+|`FileType.video` | Will let you pick a video file. Opens gallery (Photos app) on iOS.|
+|`FileType.media` | Will let you pick either video or images. Opens gallery (Photos app) on iOS.|
+|`FileType.audio` | Will let you pick an audio file. Opens music on iOS. Note that DRM protected files won't provide a path, `null` will be returned instead. |
 
 ## Methods
 #### `FilePicker.getFilePath()`
