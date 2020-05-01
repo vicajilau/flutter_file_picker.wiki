@@ -72,3 +72,10 @@ Similar to the last, it's a helper method that wraps all the picked files, into 
 // Will return a List<File> object directly from the selected files
 List<File> files = await FilePicker.getMultiFile(type: FileType.any);
 ```
+***
+#### `FilePicker.clearTemporaryFiles()`
+An utility method that will explicitly prune cached files from the picker. This is **_not required_** as the system will take care on its own, however, sometimes you may want to remove them, specially if your app handles a lot of files.
+
+**iOS:** _All_ picked files are cached, so this will immediately remove them.
+
+**Android:** Typically files picked from remote providers or local files which the path can't be handled otherwise.
