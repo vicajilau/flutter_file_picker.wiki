@@ -80,4 +80,4 @@ An utility method that will explicitly prune cached files from the picker. This 
 |--------------|---------------------|
 | **iOS**      | _All_ picked files are cached, so this will immediately remove them.|
 | **Android**  | Typically files picked from remote providers or local files which the path can't be handled otherwise.|
-| **Desktop & Web:** |  Not implemented as it won't have any effect. Paths are always referencing the original files.|
+| **Desktop & Web** |  Not implemented as it won't have any effect. Paths are always referencing the original files.|
