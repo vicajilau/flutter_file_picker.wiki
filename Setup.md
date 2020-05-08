@@ -1,6 +1,6 @@
 ## <img src="https://image.flaticon.com/icons/png/512/61/61120.png" width="20"/>  Android 
 ### ⚠ Android Q (10) - API 29 or above
-Because `file_picker` currently doesn't support scoped storage, you'll need to set `requestLegacyExternalStorage` to `true` on your `AndroidManifest.xml` file, under `<application>`, just like so:
+Because `file_picker` currently doesn't support scoped storage, you'll need to set `requestLegacyExternalStorage = true` on your `AndroidManifest.xml` file, under `<application>`, just like so:
 ```
 <application
         android:name="your app bundle"
