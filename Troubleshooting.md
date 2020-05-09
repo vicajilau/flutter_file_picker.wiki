@@ -39,6 +39,18 @@ android.enableJetifier=true
 ```
 # iOS
 ### Issue:
+I can't build for iOS. There are some OBJC symbol errors on Xcode or any other weird errors that prevent build to succeed.
+
+### Possible solution:
+This is often a dependency resolution issue due to existing caching. If you can't build for iOS, regardless of the plugin's version, do the following. It's recommended that you do this every now and then and it also get rid of a lot of used space on your machine.
+
+1. On `project/ios` folder, run `pod deintegrate && rm Podfile.lock && pod install`
+2. On your project folder, run `flutter clean`
+3. Clear the Xcode derived that by running `rm -rf ~/Library/Developer/Xcode/DerivedData`
+4. Open the project with Xcode and also clean by doing `Cmd + Shift + K`
+____
+
+### Issue:
 I have an issue while picking multiple files from Photos app (gallery)
 ### Possible solution:
 This plugin uses [DKImagePickerController](https://github.com/zhangao0086/DKImagePickerController) as sub-dependency for multi picks on Photos app because `ImagePickerController` from iOS SDK doesn't allow it. Thus, any issue directly related to it, should be filed on its official repo.
