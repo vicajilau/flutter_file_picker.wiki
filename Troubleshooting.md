@@ -48,6 +48,7 @@ This is often a dependency resolution issue due to existing caching. If you can'
 2. On your project folder, run `flutter clean`
 3. Clear the Xcode derived that by running `rm -rf ~/Library/Developer/Xcode/DerivedData`
 4. Open the project with Xcode and also clean by doing `Cmd + Shift + K`
+5. Build with `flutter build ios` command. 
 ____
 
 ### Issue:
