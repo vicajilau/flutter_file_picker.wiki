@@ -10,7 +10,9 @@ Because `file_picker` currently doesn't support scoped storage, you'll need to s
   ...
 ```
 
-##  <img src="https://icon-library.net/images/ios-icon/ios-icon-1.jpg" width="20"/>  iOS
+**Note:** If your are overriding `onActivityResult` in your **MainActivity**, make sure to call `super.onActivityResult(...)` for unhandled activities. Otherwise picking a file might fail silently.
+
+##  <img src="https://www.pngkit.com/png/detail/773-7731320_png-file-svg-ios-apple-icons.png" width="20"/>  iOS
 Since `1.7.0` sub-dependencies, you will need to add `use_frameworks!` to your `<project root>/ios/Podfile`.
 ```
 target 'Runner' do
