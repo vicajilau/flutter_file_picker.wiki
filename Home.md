@@ -12,6 +12,7 @@
      * [Single File](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filepickergetfile)
      * [Multi File path](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filepickergetmultifilepath)
      * [Multi File list](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filepickergetmultifile)
+     * [Directory path](https://github.com/miguelpruivo/flutter_file_picker/wiki/API#-filepickergetdirectorypath)
      * [Clear temporary files](https://github.com/miguelpruivo/flutter_file_picker/wiki/API#filepickercleartemporaryfiles)
 4. [Example App](https://github.com/miguelpruivo/flutter_file_picker/blob/master/example/lib/src/file_picker_demo.dart)
 5. [Troubleshooting](https://github.com/miguelpruivo/flutter_file_picker/wiki/Troubleshooting)
