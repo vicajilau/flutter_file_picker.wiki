@@ -81,3 +81,12 @@ An utility method that will explicitly prune cached files from the picker. This 
 | **iOS**      | _All_ picked files are cached, so this will immediately remove them.|
 | **Android**  | Typically files picked from remote providers or local files which the path can't be handled otherwise.|
 | **Desktop & Web** |  Not implemented as it won't have any effect. Paths are always referencing the original files.|
+***
+#### ◉ `FilePicker.getDirectoryPath()`
+Will let you select and pick a directory path. 
+
+| Platform     |        Result       |
+|--------------|---------------------|
+| **iOS**      | Requires iOS 11 or above|
+| **Android**  | Requires API 21 or above|
+| **Desktop & Web** |  Not yet supported|
