@@ -73,15 +73,6 @@ Similar to the last, it's a helper method that wraps all the picked files, into 
 List<File> files = await FilePicker.getMultiFile(type: FileType.any);
 ```
 ***
-#### ◉ `FilePicker.clearTemporaryFiles()`
-An utility method that will explicitly prune cached files from the picker. This is **_not required_** as the system will take care on its own, however, sometimes you may want to remove them, specially if your app handles a lot of files.
-
-| Platform     |        Result       |
-|--------------|---------------------|
-| **iOS**      | _All_ picked files are cached, so this will immediately remove them.|
-| **Android**  | Typically files picked from remote providers or local files which the path can't be handled otherwise.|
-| **Desktop & Web** |  Not implemented as it won't have any effect. Paths are always referencing the original files.|
-***
 #### ◉ `FilePicker.getDirectoryPath()`
 Will let you select and pick a directory path. 
 
@@ -90,3 +81,13 @@ Will let you select and pick a directory path.
 | **iOS**      | Requires iOS 11 or above|
 | **Android**  | Requires API 21 or above|
 | **Desktop & Web** |  Not yet supported|
+
+***
+#### ◉ `FilePicker.clearTemporaryFiles()`
+An utility method that will explicitly prune cached files from the picker. This is **_not required_** as the system will take care on its own, however, sometimes you may want to remove them, specially if your app handles a lot of files.
+
+| Platform     |        Result       |
+|--------------|---------------------|
+| **iOS**      | _All_ picked files are cached, so this will immediately remove them.|
+| **Android**  | Typically files picked from remote providers or local files which the path can't be handled otherwise.|
+| **Desktop & Web** |  Not implemented as it won't have any effect. Paths are always referencing the original files.|
