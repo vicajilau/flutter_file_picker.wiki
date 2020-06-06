@@ -37,6 +37,7 @@ Typically this happens because your project isn't fully **supporting Android X**
 android.useAndroidX=true
 android.enableJetifier=true
 ```
+____
 ### 🐛 Issue:
 I'm picking a directory through `getDirectoryPath()` but it throws an error or an empty path.
 
