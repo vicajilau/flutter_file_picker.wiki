@@ -37,6 +37,11 @@ Typically this happens because your project isn't fully **supporting Android X**
 android.useAndroidX=true
 android.enableJetifier=true
 ```
+### 🐛 Issue:
+I'm picking a directory through `getDirectoryPath()` but it throws an error or an empty path.
+
+### 🛠 Possible solution:
+On Android, there are a few directories that can't be picked to be written "manually", one of those, is the downloads folder which may even return just an empty path (`/`). 
 # iOS
 ### 🐛 Issue:
 I can't build for iOS. There are some OBJC symbol errors on Xcode or any other weird errors that prevent build to succeed.
