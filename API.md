@@ -10,6 +10,15 @@ All the paths can be filtered using one of the following **enumerations**:
 |`FileType.media` | Will let you pick either video or images. Opens gallery (Photos app) on iOS.|
 |`FileType.audio` | Will let you pick an audio file. Opens music on iOS. **Note that DRM protected files won't provide a path, `null` will be returned instead.** |
 
+## Parameters
+There are a few common parameters that all picking methods support, those are listed below:
+
+| Parameter       | Type     |            Description               | Default |
+|--------------|--------------------------------------|--------|-----|
+|**type**| `FileType` | Defines the type of the filtered files. | `FileType.any` |
+|**allowedExtensions**| `List<String>` | Accepts a list of allowed extensions to be filtered. Eg. `[.pdf, .jpg]` | -|
+|**onFileLoading**|  `Function(FilePickerStatus)`| When provided, will receive the processing status of picked files. This is particularly useful if you want to display a loading dialog or so when files are being downloaded/cached | - |
+
 ## Methods
 #### ◉ `FilePicker.getFilePath()`
 
