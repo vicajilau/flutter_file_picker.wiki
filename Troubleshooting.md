@@ -37,6 +37,11 @@ Typically this happens because your project isn't fully **supporting Android X**
 android.useAndroidX=true
 android.enableJetifier=true
 ```
+
+If neither of those worked, you've probably have some conflicting dependencies or have [wrongly migrated to V2 embedded support](https://flutter.dev/docs/development/packages-and-plugins/plugin-api-migration). To fix it, please do the following:
+1. Create a new app with the same name and dependencies using `flutter create`;
+2. Carefully copy your source code to the new project picking only the required files, specially inside `android/` directory;
+3. Build, and everything should be OK at this point;
 ____
 ### 🐛 Issue:
 I'm picking a directory through `getDirectoryPath()` but it throws an error or an empty path.
