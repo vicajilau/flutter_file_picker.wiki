@@ -7,6 +7,7 @@
    * [Desktop (go-flutter)](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/Setup/_edit#desktop-go-flutter)
 3. [API](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/api)
    * [Filters](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filters)
+   * [Parameters](https://github.com/miguelpruivo/flutter_file_picker/wiki/API#parameters)
    * [Methods](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#methods)
      * [Single File path](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/api#filepickergetfilepath)
      * [Single File](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filepickergetfile)
