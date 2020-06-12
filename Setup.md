@@ -49,6 +49,15 @@ Based on the location of the files that you are willing to pick paths, you may n
 
 **Note:** Any iOS version below 11.0, will require an Apple Developer Program account to enable _CloudKit_ and make it possible to use the document picker (which happens when you select `FileType.all`, `FileType.custom` or any other option with `getMultiFilePath()`). You can read more about it [here]( https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/EnablingiCloudandConfiguringCloudKit/EnablingiCloudandConfiguringCloudKit.html).  
 
+##  <img src="https://cdn.iconscout.com/icon/free/png-512/chrome-37-572954.png" width="20"/>  Web
+
+You should be fine by importing only:
+```
+file_picker_web: any
+```
+
+Web support relies on [file_picker_platform_interface](https://pub.dev/packages/file_picker_platform_interface) to share features and/or be in sync with Mobile/Desktop implementations, however, there are a few features that are mutual exclusively for each platform, due to its own architecture.
+
 ##  <img src="http://cdn.onlinewebfonts.com/svg/img_147249.png" width="20"/>  Desktop (go-flutter)
 1. Because go-flutter uses Go, you will need to install Go by following [these steps](https://golang.org/doc/install#install).
 2. Then, follow [these instructions](https://github.com/go-flutter-desktop/hover) to install hover on your machine.
