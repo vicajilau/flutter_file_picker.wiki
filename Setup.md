@@ -51,7 +51,13 @@ Based on the location of the files that you are willing to pick paths, you may n
 
 ##  <img src="https://cdn.iconscout.com/icon/free/png-512/chrome-37-572954.png" width="20"/>  Web
 
-You should be fine by importing only:
+As of today (12/06/2020) you must be on `beta` channel and have web support enabled:
+```
+flutter channel beta
+flutter doctor -v
+flutter config --enable-web
+```
+After that, you should be fine by importing only:
 ```
 file_picker_web: any
 ```
