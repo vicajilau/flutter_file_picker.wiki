@@ -4,6 +4,7 @@
 2. [Setup](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/Setup)
    * [Android](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/Setup#android)
    * [iOS](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/Setup#ios)
+   * [Web](https://github.com/miguelpruivo/flutter_file_picker/wiki/Setup#--web)
    * [Desktop (go-flutter)](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/Setup/_edit#desktop-go-flutter)
 3. [API](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/api)
    * [Filters](https://github.com/miguelpruivo/plugins_flutter_file_picker/wiki/API#filters)
