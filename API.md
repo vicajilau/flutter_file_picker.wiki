@@ -89,7 +89,7 @@ Will let you select and pick a directory path.
 |--------------|---------------------|
 | **iOS**      | Requires iOS 11 or above|
 | **Android**  | Requires SDK 21 or above|
-| **Desktop & Web** |  Not yet supported|
+| **Desktop & Web** |  Not supported|
 
 ***
 #### ◉ `FilePicker.clearTemporaryFiles()`
