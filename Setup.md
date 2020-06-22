@@ -57,9 +57,13 @@ flutter channel beta
 flutter doctor -v
 flutter config --enable-web
 ```
-After that, you should be fine by importing only:
+After that, you should be fine by adding the dependency to your pubspec.yaml
 ```
 file_picker_web: any
+```
+And then importing in your project:
+```
+import 'package:file_picker_web/file_picker_web.dart';
 ```
 
 Web support relies on [file_picker_platform_interface](https://pub.dev/packages/file_picker_platform_interface) to share features and/or be in sync with Mobile/Desktop implementations, however, there are a few features that are mutual exclusively for each platform, due to its own architecture.
