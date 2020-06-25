@@ -1,5 +1,17 @@
 # Android 
 ### 🐛 Issue:
+My app is crashing when picking files with a boolean _NullPointerException_ on _FilePickerDelegate_ such as this one:
+```
+E/AndroidRuntime( 1459): java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.equals(java.lang.Object)' on a null object reference
+E/AndroidRuntime( 1459): at com.mr.flutter.plugin.filepicker.FilePickerDelegate$2.run(FilePickerDelegate.java:92)
+E/AndroidRuntime( 1459): at java.lang.Thread.run(Thread.java:919)
+```
+### 🛠 Possible solution:
+This issue was reported and widely discussed [here](https://github.com/miguelpruivo/flutter_file_picker/issues/286) as it was triggering a _NullPointerException_ in a place where it never should. After further investigation, it looks like those experiencing this mostly like are running an older Flutter version (probably 1.12 @ stable channel).
+
+The issue is probably fixed by just running `flutter upgrade` and making sure that you are running the latest stable, which as of today is at 1.17.3.
+____
+### 🐛 Issue:
 I'm using `FileType.custom` with some extensions (eg. `[csv, jpg]`) and the file explorer doesn't respect it by allowing me picking other types.
 
 ### 🛠 Possible solution:
