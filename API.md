@@ -17,7 +17,7 @@ There are a few common parameters that all picking methods support, those are li
 |--------------|--------------------------------------|--------|-----|
 |**type**| `FileType` | Defines the type of the filtered files. | `FileType.any` |
 |**allowedExtensions**| `List<String>` | Accepts a list of allowed extensions to be filtered. Eg. `[.pdf, .jpg]` | -|
-|**allowCompression**| `bool` | Defines whether image and/or video files should be compressed automatically by OS when picked. On Android has no effect as it always returns the original or integral file copy.  | true |
+|**allowCompression**| `bool` | Defines whether image and/or video files should be compressed automatically by OS when picked. On Android has no effect as it always returns the original or integral file copy.  | `true` |
 |**onFileLoading**|  `Function(FilePickerStatus)`| When provided, will receive the processing status of picked files. This is particularly useful if you want to display a loading dialog or so when files are being downloaded/cached | - |
 
 ## Methods
