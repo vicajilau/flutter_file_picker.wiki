@@ -1,14 +1,5 @@
 ## <img src="https://image.flaticon.com/icons/png/512/61/61120.png" width="20"/>  Android 
-### ⚠ Android Q (10) - API 29 or above
-Because `file_picker` currently doesn't support scoped storage, you'll need to set `requestLegacyExternalStorage = true` on your `AndroidManifest.xml` file, under `<application>`, just like so:
-```
-<application
-        android:name="your app bundle"
-        android:label="your app name"
-        android:requestLegacyExternalStorage="true" 
-        android:icon="@mipmap/ic_launcher">
-  ...
-```
+All set, you should be ready to go as long as you concede runtime permissions (included with the plugin)!
 
 **Note:** If your are overriding `onActivityResult` in your **MainActivity**, make sure to call `super.onActivityResult(...)` for unhandled activities. Otherwise picking a file might fail silently.
 
@@ -57,17 +48,6 @@ flutter channel beta
 flutter doctor -v
 flutter config --enable-web
 ```
-After that, you should be fine by adding the dependency to your pubspec.yaml
-```
-file_picker_web: any
-```
-And then importing in your project:
-```
-import 'package:file_picker_web/file_picker_web.dart';
-```
-
-Web support relies on [file_picker_platform_interface](https://pub.dev/packages/file_picker_platform_interface) to share features and/or be in sync with Mobile/Desktop implementations, however, there are a few features that are mutual exclusively for each platform, due to its own architecture.
-
 ##  <img src="http://cdn.onlinewebfonts.com/svg/img_147249.png" width="20"/>  Desktop (go-flutter)
 1. Because go-flutter uses Go, you will need to install Go by following [these steps](https://golang.org/doc/install#install).
 2. Then, follow [these instructions](https://github.com/go-flutter-desktop/hover) to install hover on your machine.
