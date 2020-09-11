@@ -44,8 +44,8 @@ FilePickerResult result = await FilePicker.platform.pickFiles(type: FileType.cus
 if(result != null) {
  File file = File(result.files.first.path);
 }
-
 ```
+***
 #### ◉ `getDirectoryPath()`
 Will let you select and pick a directory path. 
 
