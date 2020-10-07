@@ -1,4 +1,3 @@
-# FAQ
 
 **❓ Why can't I access original file path?**
 
