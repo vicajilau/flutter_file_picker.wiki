@@ -17,8 +17,6 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-6.1.1-all.zip
 ```
 _[Source](https://stackoverflow.com/a/62969918/6919963)_
 ____
-
-# Android 
 ### 🐛 Issue:
 My app is crashing when picking files with a boolean _NullPointerException_ on _FilePickerDelegate_ such as this one:
 ```
