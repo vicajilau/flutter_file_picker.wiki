@@ -1,5 +1,24 @@
 # Android 
 ### 🐛 Issue:
+Build is failing with `unexpected element <queries> found in <manifest>`.
+### 🛠 Possible solution:
+This is because `<queries>` tag was introduced with new package visibility options for Android 11 and upwards (SDK 30+). Because of that, you need to update your _build.gradle_ with a version that includes this changes. Below is a list of supported gradle options.
+```
+* 3.3.3
+* 3.4.3
+* 3.5.4
+* 3.6.4
+* 4.0.1
+```
+
+Don't forget to update your `ditributionUrl` in your _gradle-wrapper.properties_ as well. For example, for gradle 4.0.1, you should have:
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-6.1.1-all.zip
+```
+____
+
+# Android 
+### 🐛 Issue:
 My app is crashing when picking files with a boolean _NullPointerException_ on _FilePickerDelegate_ such as this one:
 ```
 E/AndroidRuntime( 1459): java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.equals(java.lang.Object)' on a null object reference
