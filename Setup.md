@@ -1,6 +1,8 @@
 ## <img src="https://image.flaticon.com/icons/png/512/61/61120.png" width="20"/>  Android 
 All set, you should be ready to go as long as you concede runtime permissions (included with the plugin)!
 
+Also lately, since Android 11 compatibility was added, you may want to make sure that you're using one of the [compatible gradle](https://github.com/miguelpruivo/flutter_file_picker/wiki/Troubleshooting#-issue) versions or else you may encounter build issues such as `<query>` tag not being recognized.
+
 **Note:** If your are overriding `onActivityResult` in your **MainActivity**, make sure to call `super.onActivityResult(...)` for unhandled activities. Otherwise picking a file might fail silently.
 
 ##  <img src="https://www.pngkit.com/png/detail/773-7731320_png-file-svg-ios-apple-icons.png" width="20"/>  iOS
