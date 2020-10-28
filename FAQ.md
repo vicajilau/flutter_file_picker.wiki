@@ -1,7 +1,7 @@
 
-**❓ Why can't I access original file path?**
+**Q: Why can't I access original file path?**
 
-💡 This is one of the most asked questions and it actually was enough to make me create this FAQ section, as this doesn't represent an actual issue to fit Troubleshooting page.
+**A:** This is one of the most asked questions and it actually was enough to make me create this FAQ section, as this doesn't represent an actual issue to fit Troubleshooting page.
 
 Original paths were possible until file_picker 2.0.0 on Android, however, in iOS they were never possible _at all_ since iOS wants you to make a cached copy and work on it. But, 2.0.0 introduced scoped storage support (Android 10) and with and per Android doc recommendations, files should be accessed in two ways:
 
@@ -12,3 +12,10 @@ Original paths were possible until file_picker 2.0.0 on Android, however, in iOS
 TL;DR: after picking the file the first time, just move it to your app storage scope and use it from there onwards (you can use `getApplicationDocumentsDirectory()` method from path_provider to get your apps local storage.
 
 Have in mind that currently file_picker is optimised to the point where if you pick twice the same file (with the same name) you’ll be probably picking the previous cached file, as it only will be cached the first time is picked.
+
+___
+**Q: How do I know if user cancelled the picker?**
+
+**A:** On `dart:io` devices devices (Android, iOS and Desktop) the `FilePickerResult` will automatically return `null` if user opts to cancel/dismiss the picker.
+
+However, on web, this is currently a limitation and there's no way to know whether the user cancelled it or not because there aren't any events fired from the platform end.
