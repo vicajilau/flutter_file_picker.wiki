@@ -27,6 +27,7 @@ There are a few common parameters that all picking methods support, those are li
 This is the main method to pick files and provides all the properties mentioned before. Will return a [`FilePickerResult`](https://pub.dev/documentation/file_picker/latest/file_picker/FilePickerResult-class.html) — containing the [`List<PlatformFile>`](https://pub.dev/documentation/file_picker/latest/file_picker/PlatformFile-class.html)> — or `null` if picker is aborted.
 
 >_**NOTE:** You _must_ use `FileType.custom` when providing `allowedExtensions`, else it will throw an exception._
+>_**NOTE 2:** On web the `path` will always be `null` as web always use fake paths, you should use the `bytes` instead to retrieve the picked file data._
 
 #### Usage example
 
