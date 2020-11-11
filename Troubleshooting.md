@@ -1,4 +1,22 @@
 # Android 
+
+### 🐛 Issue:
+You're getting something like:
+```
+The built failed likely due to AndroidX incompatibilities in a plugin. The tool is about to try using Jetfier to solve the incompatibility.
+Building plugin file_picker...
+
+FAILURE: Build failed with an exception.
+
+What went wrong:
+A problem occurred configuring root project 'file_picker'.
+SDK location not found. Define location with sdk.dir in the local.properties file or with an ANDROID_HOME environment variable.
+```
+### 🛠 Possible solution:
+This is likely to some badly migrated code from a project that is probably old or needs to be fully migrated to Android X support. You can refer to this [official guide](https://flutter.dev/docs/development/androidx-migration) or search for issues on this repo regarding this and you'll find a few with different solutions (because people have different versions). One that is quite detailed can be found [here](https://github.com/miguelpruivo/flutter_file_picker/issues/481#issuecomment-725099843).
+
+Please, don't open issues based on compiling incompatibility issues, since there are a lot of similar answered on the repo and you can easily find a solution.
+____
 ### 🐛 Issue:
 Build is failing with `unexpected element <queries> found in <manifest>`.
 ### 🛠 Possible solution:
