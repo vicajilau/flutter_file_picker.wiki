@@ -19,6 +19,7 @@ There are a few common parameters that all picking methods support, those are li
 |**allowedExtensions**| `List<String>` | Accepts a list of allowed extensions to be filtered. Eg. `[.pdf, .jpg]` | -|
 |**allowCompression**| `bool` | Defines whether image and/or video files should be compressed automatically by OS when picked. On Android has no effect as it always returns the original or integral file copy.  | `true` |
 |**withData**| `bool` | Sets if the file should be immediately loaded into memory and available as `Uint8List` on its `PlatformFile` instance. | `true` on Web, `false` everywhere else |
+|**withReadStream**| `bool` | Allows the file to be read into a `Stream<List<int>>` instead of immediately loading it into memory, to prevent high usage, specially with bigger files. | `false` |
 |**onFileLoading**|  `Function(FilePickerStatus)`| When provided, will receive the processing status of picked files. This is particularly useful if you want to display a loading dialog or so when files are being downloaded/cached | - |
 
 ## Methods
