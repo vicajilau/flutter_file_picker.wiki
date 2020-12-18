@@ -19,3 +19,21 @@ ___
 **A:** On `dart:io` devices devices (Android, iOS and Desktop) the `FilePickerResult` will automatically return `null` if user opts to cancel/dismiss the picker.
 
 However, on web, this is currently a limitation and there's no way to know whether the user cancelled it or not because there aren't any events fired from the platform end.
+
+___
+**Q: How do I access the `path` on Web?**
+
+**A:** Paths aren't inaccessible from browsers since those provide fake paths. If you want to create a `File` instance to upload it somewhere, like FireStorage, you can do so with the `bytes` directly.
+```
+// get file
+final result = await FilePicker.platform.pickFiles(type: FileType.any, allowMultiple: false);
+
+if (result.files.first != null){
+  var fileBytes = result.files.first.bytes;
+  var fileName = result.files.first.name;
+  
+  // upload file
+  await FirebaseStorage.instance.ref('uploads/$fileName').putData(fileBytes);
+}
+```
+Thank you [@devj3ns](https://github.com/miguelpruivo/flutter_file_picker/issues/548#issuecomment-747964051) for providing the example.
