@@ -3,7 +3,7 @@
 My app doesn't build in release mode.
 
 ### 🛠 Possible solution:
-Please, refer to #545, specially to [this comment](https://github.com/miguelpruivo/flutter_file_picker/issues/545#issuecomment-769230950) where you might find a solution.
+Please, refer to [#545](https://github.com/miguelpruivo/flutter_file_picker/issues/545#issuecomment-769230950) where there is a long discussion regarding this, specially to [this comment](https://github.com/miguelpruivo/flutter_file_picker/issues/545#issuecomment-769230950) where you might find a solution.
 
 ____
 ### 🐛 Issue:
