@@ -32,6 +32,19 @@ Based on the location of the files that you are willing to pick paths, you may n
    <string>Explain why your app uses music</string>
    ```
 
+* **_UISupportsDocumentBrowser_** - Required if you'll want to write directly on directories. This way iOS creates an app folder for the app and the user can create and pick directories within the folder and the app has the permission to write here.
+
+   ```
+   <key>UISupportsDocumentBrowser</key>
+   <bool>true</bool>
+   ```
+
+* **_LSSupportsOpeningDocumentsInPlace_** - Required if you'll want to open the original file instead of caching it (when using `FileType.all`).
+
+   ```
+   <key>LSSupportsOpeningDocumentsInPlace</key>
+   <bool>true</bool>
+   ```
 
 * **_NSPhotoLibraryUsageDescription_** - Required if you'll be using the `FileType.image` or `FileType.video`. Describe why your app needs permission for the photo library. This is called _Privacy - Photo Library Usage Description_ in the visual editor.
 
