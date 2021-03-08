@@ -57,12 +57,8 @@ Based on the location of the files that you are willing to pick paths, you may n
 
 ##  <img src="https://cdn.iconscout.com/icon/free/png-512/chrome-37-572954.png" width="20"/>  Web
 
-As of today (12/06/2020) you must be on `beta` channel and have web support enabled:
-```
-flutter channel beta
-flutter doctor -v
-flutter config --enable-web
-```
+You are good to go as long as you are on `Flutter 2.0` or above.
+
 ##  <img src="http://cdn.onlinewebfonts.com/svg/img_147249.png" width="20"/>  Desktop (go-flutter)
 1. Because go-flutter uses Go, you will need to install Go by following [these steps](https://golang.org/doc/install#install).
 2. Then, follow [these instructions](https://github.com/go-flutter-desktop/hover) to install hover on your machine.
