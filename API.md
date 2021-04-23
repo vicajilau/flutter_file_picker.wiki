@@ -3,7 +3,7 @@ All the paths can be filtered using one of the following **enumerations**:
 
 | Filter       |            Description               |
 |--------------|--------------------------------------|
-|`FileType.any`|Will let you pick all available files.|
+|`FileType.any`|Will let you pick all available files. On iOS it opens the Files app.|
 |`FileType.custom`|Will let you pick a path for the extension matching the `allowedExtensions` provided. Opens Files app on iOS. |
 |`FileType.image`| Will let you pick an image file. Opens gallery (Photos app) on iOS.|
 |`FileType.video` | Will let you pick a video file. Opens gallery (Photos app) on iOS.|
