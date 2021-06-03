@@ -61,6 +61,8 @@ When custom extensions are passed, those are translated into [MIME](https://www.
 However, some Android OS versions (custom roms) not always have the native file explorer, neither you can't prevent the user to install a 3rd party on he’s own (such as ESExplorer). Those file explorers may be capable to handle the request but _not always_ will (actually, unfortunately most of times won't) honour the MIME restrictions as they need to implement that feature and there's no way you can play around it. **So, there's no warranty that `fileExtensions` will be respected** and when you experience this issue, before reporting, try on an official emulator and see if it still happens.
 
 So, because of that, either the package would have to throw an error when the user picked extensions that aren't suppose to, or, the developer can add this extra protection on their side which seems the more appropriate as you can iterate over the picked files and display a custom alert or similar.
+
+Read more about it [here](https://stackoverflow.com/a/14627787/6919963).
 ___
 ### 🐛 Issue:
 If for some reason when picking you receive an error telling that permissions are already being request, picker is already active or similar.
