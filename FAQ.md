@@ -39,3 +39,58 @@ if (result.files.first != null){
 }
 ```
 Thank you [@devj3ns](https://github.com/miguelpruivo/flutter_file_picker/issues/548#issuecomment-747964051) for providing the example.
+___
+**Q: How do do I use `withReadStream`?**
+
+**A:** If you need to pick a heavy file to upload it somewhere, you can take advantage with `withReadStream` and read it in chunks. Check the example below.
+```
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
+import 'package:mime/mime.dart';
+
+void main() async {
+  final result = await FilePicker.platform.pickFiles(
+    type: FileType.video,
+    allowedExtensions: [
+      'mp4',
+      'webm',
+    ],
+    withData: false,
+    withReadStream: true,
+  );
+
+  if (result != null) {
+    final file = result.files.first;
+
+    var uri = Uri.https('siasky.net', '/skynet/skyfile');
+
+    var stream = http.ByteStream(file.readStream);
+
+    var request = http.MultipartRequest('POST', uri);
+
+    final mimeType = lookupMimeType(file.filename ?? '');
+
+    var multipartFile = http.MultipartFile(
+      'file',
+      stream,
+      file.size,
+      filename: file.filename,
+      contentType: mimeType == null ? null : MediaType.parse(mimeType),
+    );
+
+    request.files.add(multipartFile);
+
+    final httpClient = http.Client();
+    final response = await httpClient.send(request);
+
+    if (response.statusCode != 200) {
+      throw Exception('HTTP ${response.statusCode}');
+    }
+
+    final body = await response.stream.transform(utf8.decoder).join();
+
+    print(body);
+  }
+}
+```
+Thank you [@redsolver](https://github.com/miguelpruivo/flutter_file_picker/issues/771#issuecomment-888236628) for providing the example.
