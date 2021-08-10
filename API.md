@@ -16,11 +16,12 @@ There are a few common parameters that all picking methods support, those are li
 | Parameter       | Type     |            Description               | Default |
 |--------------|--------------------------------------|--------|-----|
 |**type**| `FileType` | Defines the type of the filtered files. | `FileType.any` |
-|**allowedExtensions**| `List<String>` | Accepts a list of allowed extensions to be filtered. Eg. `[.pdf, .jpg]` | -|
+|**allowedExtensions**| `List<String>?` | Accepts a list of allowed extensions to be filtered. Eg. `[.pdf, .jpg]` | -|
 |**allowCompression**| `bool` | Defines whether image and/or video files should be compressed automatically by OS when picked. On Android has no effect as it always returns the original or integral file copy.  | `true` |
 |**withData**| `bool` | Sets if the file should be immediately loaded into memory and available as `Uint8List` on its `PlatformFile` instance. | `true` on Web, `false` everywhere else |
 |**withReadStream**| `bool` | Allows the file to be read into a `Stream<List<int>>` instead of immediately loading it into memory, to prevent high usage, specially with bigger files. If you want an example on how to use it, check it [here](https://github.com/miguelpruivo/flutter_file_picker/wiki/FAQ). | `false` |
-|**onFileLoading**|  `Function(FilePickerStatus)`| When provided, will receive the processing status of picked files. This is particularly useful if you want to display a loading dialog or so when files are being downloaded/cached | - |
+|**onFileLoading**|  `Function(FilePickerStatus)?`| When provided, will receive the processing status of picked files. This is particularly useful if you want to display a loading dialog or so when files are being downloaded/cached | - |
+|**dialogTitle**|  `String?`| The title to be set on desktop platforms modal dialog. Hasn't any effect on Web or Mobile. | - |
 
 ## Methods
 #### ◉ `pickFiles()`
