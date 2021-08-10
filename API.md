@@ -54,18 +54,18 @@ if(result != null) {
 Will let you select and pick a directory path.
 Optionally, you can set a `dialogTitle` on desktop platforms.
 
-| Platform     |        Result       |
+| Platform     |        Info       |
 |--------------|---------------------|
 | **iOS**      | Requires iOS 11 or above|
 | **Android**  | Requires SDK 21 or above|
-| **Desktop**  |  - |
+| **Desktop**  | Supported |
 | **Web**      | Not supported |
 
 ***
 #### ◉ `clearTemporaryFiles()`
 An utility method that will explicitly prune cached files from the picker. This is **_not required_** as the system will take care on its own, however, sometimes you may want to remove them, specially if your app handles a lot of files.
 
-| Platform     |        Result       |
+| Platform     |        Info       |
 |--------------|---------------------|
 | **iOS**      | _All_ picked files are cached, so this will immediately remove them.|
 | **Android**  | Since 2.0.0, _all_ picked files are cached, so this will immediately remove them. |
