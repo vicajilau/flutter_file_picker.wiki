@@ -50,7 +50,7 @@ if(result != null) {
 }
 ```
 ***
-#### ◉ `getDirectoryPath({String? dialogTitle})`
+#### ◉ `getDirectoryPath()`
 Will let you select and pick a directory path.
 Optionally, you can set a `dialogTitle` on desktop platforms.
 
