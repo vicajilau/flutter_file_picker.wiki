@@ -63,7 +63,18 @@ Based on the location of the files that you are willing to pick paths, you may n
 
 You are good to go as long as you are on `Flutter 2.0` or above.
 
-##  <img src="http://cdn.onlinewebfonts.com/svg/img_147249.png" width="20"/>  Desktop (go-flutter)
+##  <img src="http://cdn.onlinewebfonts.com/svg/img_147249.png" width="20"/>  Desktop
+
+Desktop is supported since version 4.0.0. To use it on MacOS, Linux or Windows you'll have to enable desktop platform development on your app based on the OS that you want to support.
+```
+$ flutter config --enable-windows-desktop
+$ flutter config --enable-macos-desktop
+$ flutter config --enable-linux-desktop
+```
+You can read more about it [here](https://flutter.dev/desktop).
+
+##  <img src="https://www.pngitem.com/pimgs/m/163-1637897_emblem-png-download-golang-icon-png-transparent-png.png" width="20"/>  Flutter GO
+
 1. Because go-flutter uses Go, you will need to install Go by following [these steps](https://golang.org/doc/install#install).
 2. Then, follow [these instructions](https://github.com/go-flutter-desktop/hover) to install hover on your machine.
 3. Now you should have all set to start with your Flutter desktop project, by following [these instructions](https://github.com/go-flutter-desktop/hover#getting-started-with-an-existing-flutter-project) as well. If for some reason the `hover` commands don't work for you, just make sure you haven't missed anything from the setup.
