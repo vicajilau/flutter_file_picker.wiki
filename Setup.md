@@ -40,14 +40,14 @@ Based on the location of the files that you are willing to pick paths, you may n
 
    ```
    <key>UISupportsDocumentBrowser</key>
-   <bool>true</bool>
+   <true/>
    ```
 
 * **_LSSupportsOpeningDocumentsInPlace_** - Required if you'll want to open the original file instead of caching it (when using `FileType.all`).
 
    ```
    <key>LSSupportsOpeningDocumentsInPlace</key>
-   <bool>true</bool>
+   <true/>
    ```
 
 * **_NSPhotoLibraryUsageDescription_** - Required if you'll be using the `FileType.image` or `FileType.video`. Describe why your app needs permission for the photo library. This is called _Privacy - Photo Library Usage Description_ in the visual editor.
