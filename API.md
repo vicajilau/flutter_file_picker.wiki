@@ -21,7 +21,7 @@ There are a few common parameters that all picking methods support, those are li
 |**withData**| `bool` | Sets if the file should be immediately loaded into memory and available as `Uint8List` on its `PlatformFile` instance. | Mobile & Web | `true` on Web, `false` everywhere else |
 |**withReadStream**| `bool` | Allows the file to be read into a `Stream<List<int>>` instead of immediately loading it into memory, to prevent high usage, specially with bigger files. If you want an example on how to use it, check it [here](https://github.com/miguelpruivo/flutter_file_picker/wiki/FAQ). | Mobile & Web | `false` |
 |**onFileLoading**|  `Function(FilePickerStatus)?`| When provided, will receive the processing status of picked files. This is particularly useful if you want to display a loading dialog or so when files are being downloaded/cached| Mobile & Web | - |
-|**dialogTitle**|  `String?`| The title to be set on desktop platforms modal dialog. Hasn't any effect on Web or Mobile.| Desktop | - |
+|**dialogTitle**|  `String?`| The title to be set on desktop platforms modal dialog. Hasn't any effect on Web or Mobile.| Desktop | `File Picker` |
 
 ## Methods
 #### ◉ `pickFiles()`
@@ -70,3 +70,19 @@ An utility method that will explicitly prune cached files from the picker. This 
 | **iOS**      | _All_ picked files are cached, so this will immediately remove them.|
 | **Android**  | Since 2.0.0, _all_ picked files are cached, so this will immediately remove them. |
 | **Desktop & Web** |  Not implemented as it won't have any effect. Paths are always referencing the original files.|
+
+***
+#### ◉ `saveFile()`
+Opens a save-file / save-as dialog which lets the user select a file path and a file name to save a file. This function does not actually save a file. It only opens the dialog to let the user choose a location and file name. This function only returns the **path** to this (non-existing) file as a `String`. Returns `null`, if the user canceled the dialog.
+
+Optionally, you can set the title of the dialog via the parameter `dialogTitle` and a default file name via the parameter `fileName`. The parameters `type` and `allowedExtensions` can be used to set a list of valid file types. Please note that both parameters are just a proposal to the user as the save-file / save-as dialog does not enforce these restrictions.
+
+>_**NOTE:** You _must_ use `FileType.custom` when providing `allowedExtensions`, else it will throw an exception._
+
+
+| Platform     |        Info       |
+|--------------|---------------------|
+| **iOS**      | Not supported |
+| **Android**  | Not supported |
+| **Desktop**  | Supported     |
+| **Web**      | Not supported |
