@@ -9,6 +9,14 @@ You do that by adding a file called `proguard-rules.pro` in the *android/app* fo
 
 **Note:** If your are overriding `onActivityResult` in your **MainActivity**, make sure to call `super.onActivityResult(...)` for unhandled activities. Otherwise picking a file might fail silently.
 
+### Optional permissions
+
+If you need access to external storage (out of app's context) you may want to add the `READ_EXTERNAL_STORAGE` permission in your app/manifest file.
+```
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+```
+You can read more about it [here](https://developer.android.com/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE).
+
 ##  <img src="https://www.pngkit.com/png/detail/773-7731320_png-file-svg-ios-apple-icons.png" width="20"/>  iOS
 Since `1.7.0` sub-dependencies, you will need to add `use_frameworks!` to your `<project root>/ios/Podfile`.
 ```
