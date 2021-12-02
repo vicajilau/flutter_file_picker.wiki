@@ -16,7 +16,7 @@ There are a few common parameters that all picking methods support, those are li
 | Parameter       | Type     |            Description               | Supported Platforms | Default |
 |--------------|--------------------------------------|--------|------|-----|
 |**type**| `FileType` | Defines the type of the filtered files. | All | `FileType.any` |
-|**allowedExtensions**| `List<String>?` | Accepts a list of allowed extensions to be filtered. Eg. `[.pdf, .jpg]`|All | -|
+|**allowedExtensions**| `List<String>?` | Accepts a list of allowed extensions to be filtered. Eg. `[pdf, jpg]`|All | -|
 |**allowCompression**| `bool` | Defines whether image and/or video files should be compressed automatically by OS when picked. When set, Live Photos will also be converted to static JPEG images. On Android has no effect as it always returns the original or integral file copy. | iOS | `true` |
 |**withData**| `bool` | Sets if the file should be immediately loaded into memory and available as `Uint8List` on its `PlatformFile` instance. | Mobile & Web | `true` on Web, `false` everywhere else |
 |**useFullScreenDialog**| `bool` | Lets the developer set to use full screen dialog (`UIModalPresentationFullScreen`) or the platform default (typically `UIModalPresentationFormSheet`). | iOS (13+) | `false` |
