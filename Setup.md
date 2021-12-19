@@ -66,7 +66,8 @@ You are good to go as long as you are on `Flutter 2.0` or above.
 
 ##  <img src="http://cdn.onlinewebfonts.com/svg/img_147249.png" width="20"/>  Desktop
 
-Desktop is supported since version 4.0.0. To use it on MacOS, Linux or Windows you'll have to enable desktop platform development on your app based on the OS that you want to support.
+This package supports all desktop platforms (Linux, macOS, and Windows) since version `v4.0.0`. This new implementation is written entirely in Dart. It replaces the old implementation which was written in Go and required go-flutter.
+To use this package on macOS, Linux, or Windows, you must enable desktop platform development in your application, depending on which operating system you want to support:
 ```
 $ flutter config --enable-windows-desktop
 $ flutter config --enable-macos-desktop
@@ -74,7 +75,7 @@ $ flutter config --enable-linux-desktop
 ```
 You can read more about it [here](https://flutter.dev/desktop).
 
-##  <img src="https://www.pngitem.com/pimgs/m/163-1637897_emblem-png-download-golang-icon-png-transparent-png.png" width="20"/>  Flutter GO
+##  <img src="https://www.pngitem.com/pimgs/m/163-1637897_emblem-png-download-golang-icon-png-transparent-png.png" width="20"/> Desktop with go-flutter (deprecated)
 
 1. Because go-flutter uses Go, you will need to install Go by following [these steps](https://golang.org/doc/install#install).
 2. Then, follow [these instructions](https://github.com/go-flutter-desktop/hover) to install hover on your machine.
