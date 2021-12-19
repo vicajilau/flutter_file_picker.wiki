@@ -1,4 +1,5 @@
 **Q: Why am I able to select other file types even if I use a filter? Or why doesn't it filter at all?**
+
 I'm using `FileType.custom` with some extensions (eg. `[csv, jpg]`) and the file explorer doesn't respect it by allowing me picking other types.
 
 **A:**
