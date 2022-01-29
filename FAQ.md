@@ -42,9 +42,9 @@ ___
 // get file
 final result = await FilePicker.platform.pickFiles(type: FileType.any, allowMultiple: false);
 
-if (result.files.first != null){
-  var fileBytes = result.files.first.bytes;
-  var fileName = result.files.first.name;
+if (result != null && result.files.isNotEmpty) {
+  final fileBytes = result.files.first.bytes;
+  final fileName = result.files.first.name;
   
   // upload file
   await FirebaseStorage.instance.ref('uploads/$fileName').putData(fileBytes);
