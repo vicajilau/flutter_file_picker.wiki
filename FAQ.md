@@ -38,7 +38,7 @@ ___
 **Q: How do I access the `path` on Web?**
 
 **A:** Paths aren't inaccessible from browsers since those provide fake paths. If you want to create a `File` instance to upload it somewhere, like FireStorage, you can do so with the `bytes` directly.
-```
+```dart
 // get file
 final result = await FilePicker.platform.pickFiles(type: FileType.any, allowMultiple: false);
 
@@ -55,15 +55,19 @@ ___
 **Q: How do do I use `withReadStream`?**
 
 **A:** If you need to pick a heavy file to upload it somewhere, you can take advantage with `withReadStream` and read it in chunks. Check the example below.
-```
+
+```dart
+import 'package:file_picker/file_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
 
 void main() async {
   final result = await FilePicker.platform.pickFiles(
-    type: FileType.video,
+    type: FileType.custom,
     allowedExtensions: [
+      'jpg',
+      'png',
       'mp4',
       'webm',
     ],
@@ -71,38 +75,42 @@ void main() async {
     withReadStream: true,
   );
 
-  if (result != null) {
-    final file = result.files.first;
-
-    var uri = Uri.https('siasky.net', '/skynet/skyfile');
-
-    var stream = http.ByteStream(file.readStream);
-
-    var request = http.MultipartRequest('POST', uri);
-
-    final mimeType = lookupMimeType(file.filename ?? '');
-
-    var multipartFile = http.MultipartFile(
-      'file',
-      stream,
-      file.size,
-      filename: file.filename,
-      contentType: mimeType == null ? null : MediaType.parse(mimeType),
-    );
-
-    request.files.add(multipartFile);
-
-    final httpClient = http.Client();
-    final response = await httpClient.send(request);
-
-    if (response.statusCode != 200) {
-      throw Exception('HTTP ${response.statusCode}');
-    }
-
-    final body = await response.stream.transform(utf8.decoder).join();
-
-    print(body);
+  if (result == null || result.files.isEmpty) {
+    throw Exception('No files picked or file picker was canceled');
   }
+
+  final file = result.files.first;
+  final filePath = file.path;
+  final mimeType = filePath != null ? lookupMimeType(filePath) : null;
+  final contentType = mimeType != null ? MediaType.parse(mimeType) : null;
+
+  final fileReadStream = file.readStream;
+  if (fileReadStream == null) {
+    throw Exception('Cannot read file from null stream');
+  }
+  final stream = http.ByteStream(fileReadStream);
+
+  final uri = Uri.https('siasky.net', '/skynet/skyfile');
+  final request = http.MultipartRequest('POST', uri);
+  final multipartFile = http.MultipartFile(
+    'file',
+    stream,
+    file.size,
+    filename: file.name,
+    contentType: contentType,
+  );
+  request.files.add(multipartFile);
+
+  final httpClient = http.Client();
+  final response = await httpClient.send(request);
+
+  if (response.statusCode != 200) {
+    throw Exception('HTTP ${response.statusCode}');
+  }
+
+  final body = await response.stream.transform(utf8.decoder).join();
+
+  print(body);
 }
 ```
 Thank you [@redsolver](https://github.com/miguelpruivo/flutter_file_picker/issues/771#issuecomment-888236628) for providing the example.
