@@ -18,6 +18,7 @@ There are a few common parameters that all picking methods support, those are li
 |**allowedExtensions**| `List<String>?` | Accepts a list of allowed extensions to be filtered. Eg. `[pdf, jpg]`|All | -|
 |**allowCompression**| `bool` | Defines whether image and/or video files should be compressed automatically by OS when picked. When set, Live Photos will also be converted to static JPEG images. On Android has no effect as it always returns the original or integral file copy. | iOS | `true` |
 |**dialogTitle**|  `String?`| The title to be set on desktop platforms modal dialog. Hasn't any effect on Web or Mobile.| Desktop | `File Picker` |
+|**initialDirectory**|  `String?`| Can be optionally set to an absolute path to specify where the dialog should open. Only supported on Linux, macOS, and Windows. | Desktop | - |
 |**lockParentWindow**| `bool`| If true, then the child window (file picker window) will stay in front of the Flutter window until it is closed (like a modal window). | Desktop (only Windows)| `false`|
 |**onFileLoading**|  `Function(FilePickerStatus)?`| When provided, will receive the processing status of picked files. This is particularly useful if you want to display a loading dialog or so when files are being downloaded/cached| Mobile & Web | - |
 |**type**| `FileType` | Defines the type of the filtered files. | All | `FileType.any` |
@@ -36,29 +37,29 @@ This is the main method to pick files and provides all the properties mentioned 
 
 #### Usage example
 
-```
-// Will let you pick one file path, from all extensions
+```dart
+// Lets the user pick one file; files with any file extension can be selected
 FilePickerResult result = await FilePicker.platform.pickFiles(type: FileType.any);
 
+// The result will be null, if the user aborted the dialog
 if(result != null) {
  File file = File(result.files.first.path);
 }
 
-// Will filter and only let you pick files with svg and pdf extension
+// Lets the user pick one file, but only files with the extensions `svg` and `pdf` can be selected
 FilePickerResult result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['svg', 'pdf']);
 
+// The result will be null, if the user aborted the dialog
 if(result != null) {
  File file = File(result.files.first.path);
 }
 ```
 ***
 #### ◉ `getDirectoryPath()`
-Will let you select and pick a directory path.
-Optionally, you can set a `dialogTitle` on desktop platforms.
+Opens a folder picker dialog which lets the user select a directory path. Returns the absolute path to the selected directory. Returns `null`, if the user canceled the dialog or if the folder path couldn't be resolved.
 
-| Platform     |        Info       |
-|--------------|---------------------|
-| **iOS**      | Requires iOS 11 or above|
+Optionally, you can set the title of the dialog via the parameter `dialogTitle` and the initial directory where the dialog should open via the parameter `initialDirectory`. On Windows, you can also set `lockParentWindow` to `true` to make the dialog always stay in foreground like a modal.
+
 | **Android**  | Requires SDK 21 or above|
 | **Desktop**  | Supported |
 | **Web**      | Not supported |
@@ -77,7 +78,7 @@ An utility method that will explicitly prune cached files from the picker. This 
 #### ◉ `saveFile()`
 Opens a save-file / save-as dialog which lets the user select a file path and a file name to save a file. This function does not actually save a file. It only opens the dialog to let the user choose a location and file name. This function only returns the **path** to this (non-existing) file as a `String`. Returns `null`, if the user canceled the dialog.
 
-Optionally, you can set the title of the dialog via the parameter `dialogTitle` and a default file name via the parameter `fileName`. The parameters `type` and `allowedExtensions` can be used to set a list of valid file types. Please note that both parameters are just a proposal to the user as the save-file / save-as dialog does not enforce these restrictions.
+Optionally, you can set the title of the dialog via the parameter `dialogTitle`, a default file name via the parameter `fileName`, and the initial directory where the dialog should open via the parameter `initialDirectory`. On Windows, you can also set `lockParentWindow` to `true` to make the dialog always stay in foreground like a modal. The parameters `type` and `allowedExtensions` can be used to set a list of valid file types. Please note that both parameters are just a proposal to the user as the save-file / save-as dialog does not enforce these restrictions.
 
 >_**NOTE:** You _must_ use `FileType.custom` when providing `allowedExtensions`, else it will throw an exception._
 
