@@ -58,7 +58,9 @@ if(result != null) {
 #### ◉ `getDirectoryPath()`
 Opens a folder picker dialog which lets the user select a directory path. Returns the absolute path to the selected directory. Returns `null`, if the user canceled the dialog or if the folder path couldn't be resolved.
 
-Optionally, you can set the title of the dialog via the parameter `dialogTitle` and the initial directory where the dialog should open via the parameter `initialDirectory`. On Windows, you can also set `lockParentWindow` to `true` to make the dialog always stay in foreground like a modal.
+Optionally, you can set the title of the dialog via the parameter `dialogTitle`. The parameter `initialDirectory` can be optionally set to an absolute path to specify where the dialog should open. This parameter only works on Linux and macOS (Windows implementation is missing).
+
+On Windows, you can also set `lockParentWindow` to `true` to make the dialog always stay in foreground like a modal.
 
 | Platform     |        Info       |
 |--------------|---------------------|
