@@ -60,6 +60,8 @@ Opens a folder picker dialog which lets the user select a directory path. Return
 
 Optionally, you can set the title of the dialog via the parameter `dialogTitle` and the initial directory where the dialog should open via the parameter `initialDirectory`. On Windows, you can also set `lockParentWindow` to `true` to make the dialog always stay in foreground like a modal.
 
+| Platform     |        Info       |
+| **iOS**      | Requires iOS 11 or above|
 | **Android**  | Requires SDK 21 or above|
 | **Desktop**  | Supported |
 | **Web**      | Not supported |
