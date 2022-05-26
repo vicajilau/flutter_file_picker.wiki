@@ -19,7 +19,8 @@ target 'Runner' do
 
 ### Optional permissions
 You can prevent the need for certain permissions by excluding compilation of Media, Audio or Documents picker respectively.
-This is achieved by including in the file <project root>/ios/Podfile the line Pod::PICKER_MEDIA = false, resp. Pod::PICKER_AUDIO = false, resp. Pod::PICKER_DOCUMENT = false before the line target 'Runner' do.
+This is achieved by including in the file `<project root>/ios/Podfile` the line 
+`Pod::PICKER_MEDIA = false, resp. Pod::PICKER_AUDIO = false, resp. Pod::PICKER_DOCUMENT = false` before the line target `'Runner' do`.
 
 (If you do use a file picker that is included an error will be logged and no dialog is shown.)
 
