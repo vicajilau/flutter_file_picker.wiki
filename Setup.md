@@ -18,6 +18,11 @@ target 'Runner' do
 ```
 
 ### Optional permissions
+You can prevent the need for certain permissions by excluding compilation of Media, Audio or Documents picker respectively.
+This is achieved by including in the file <project root>/ios/Podfile the line Pod::PICKER_MEDIA = false, resp. Pod::PICKER_AUDIO = false, resp. Pod::PICKER_DOCUMENT = false before the line target 'Runner' do.
+
+(If you do use a file picker that is included an error will be logged and no dialog is shown.)
+
 Based on the location of the files that you are willing to pick paths, you may need to add some keys to your iOS app's _Info.plist_ file, located in `<project root>/ios/Runner/Info.plist`:
 
 * **_UIBackgroundModes_** with the **_fetch_** and **_remote-notifications_** keys - Required if you'll be using the `FileType.any` or `FileType.custom`. Describe why your app needs to access background taks, such downloading files (from cloud services). This is called _Required background modes_, with the keys _App download content from network_ and _App downloads content in response to push notifications_ respectively in the visual editor (since both methods aren't actually overriden, not adding this property/keys may only display a warning, but shouldn't prevent its correct usage).
