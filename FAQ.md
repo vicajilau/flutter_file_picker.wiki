@@ -41,7 +41,7 @@ However, on web, this is currently a limitation and there's no way to know wheth
 ___
 **Q: How do I access the `path` on Web?**
 
-**A:** Paths aren't inaccessible from browsers since those provide fake paths. If you want to create a `File` instance to upload it somewhere, like FireStorage, you can do so with the `bytes` directly.
+**A:** Paths aren't inaccessible from browsers since those provide fake paths. If you want to create a File instance to upload it somewhere, like Firebase Storage, you can do so with the `bytes` directly.
 ```dart
 // get file
 final result = await FilePicker.platform.pickFiles(type: FileType.any, allowMultiple: false);
