@@ -118,3 +118,13 @@ void main() async {
 }
 ```
 Thank you [@redsolver](https://github.com/miguelpruivo/flutter_file_picker/issues/771#issuecomment-888236628) for providing the example.
+
+___
+
+**Q: When using `file_picker` on macOS or Linux, the dialog does not always get in focus, so there is an extra click to first make the dialog in focus before you can actually choose a file. Can you make the dialog focus automatically or provide a better user experience / UX in general?**
+
+**A:** Unfortunately, `file_picker` for macOS and Linux are based on approaches with limited capabilities. In both cases, it works by executing shell commands (which spawn a separate process to show the dialog). On macOS, we execute a shell command named `osascript`, which can execute _AppleScript_ commands. On Linux, we execute one of the shell commands `qarma`, `zenity`, or `kdialog`, depending on which one is available. This approach limits our capabilities (e.g. we cannot change the language of the file picker dialog, always make it in focus, etc.).
+
+As an alternative, you could try Google's official Dart package named `file_selector` (https://pub.dev/packages/file_selector) which calls APIs of the operating system instead of executing shell commands.
+
+Examples of related issues: [#1252](https://github.com/miguelpruivo/flutter_file_picker/issues/1252), [#1242](https://github.com/miguelpruivo/flutter_file_picker/issues/1242), [#1145](https://github.com/miguelpruivo/flutter_file_picker/issues/1145), [#1059](https://github.com/miguelpruivo/flutter_file_picker/issues/1059)
