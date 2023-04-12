@@ -10,6 +10,8 @@ However, some Android OS versions (custom roms) not always have the native file 
 So, because of that, either the package would have to throw an error when the user picked extensions that aren't suppose to, or, the developer can add this extra protection on their side which seems the more appropriate as you can iterate over the picked files and display a custom alert or similar.
 
 Read more about it [here](https://stackoverflow.com/a/14627787/6919963).
+
+Examples of related issues: [#24](https://github.com/miguelpruivo/flutter_file_picker/issues/24)
 ___
 #### Q: Why can't I access original file path?
 
