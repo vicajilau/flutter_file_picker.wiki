@@ -9,6 +9,8 @@ However, some Android OS versions (custom roms) not always have the native file 
 
 So, because of that, either the package would have to throw an error when the user picked extensions that aren't suppose to, or, the developer can add this extra protection on their side which seems the more appropriate as you can iterate over the picked files and display a custom alert or similar.
 
+**Workaround:** use `FileType.any`, which allows the user to pick any kind of file without filtering, and then validate the picked file yourself within your app (e.g. if the returned file doesn’t match the required extension show a warning and open the file picker again).
+
 Read more about it [here](https://stackoverflow.com/a/14627787/6919963).
 
 Examples of related issues: [#24](https://github.com/miguelpruivo/flutter_file_picker/issues/24)
