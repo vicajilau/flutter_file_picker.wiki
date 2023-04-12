@@ -1,4 +1,4 @@
-**Q: Why am I able to select other file types even if I use a filter? Or why doesn't it filter at all?**
+#### Q: Why am I able to select other file types even if I use a filter? Or why doesn't it filter at all?
 
 I'm using `FileType.custom` with some extensions (eg. `[csv, jpg]`) and the file explorer doesn't respect it by allowing me picking other types.
 
@@ -11,7 +11,7 @@ So, because of that, either the package would have to throw an error when the us
 
 Read more about it [here](https://stackoverflow.com/a/14627787/6919963).
 ___
-**Q: Why can't I access original file path?**
+#### Q: Why can't I access original file path?
 
 **A:** This is one of the most asked questions and it actually was enough to make me create this FAQ section, as this doesn't represent an actual issue to fit Troubleshooting page.
 
@@ -32,14 +32,14 @@ TL;DR: after picking the file the first time, just move it to your app storage s
 Have in mind that currently file_picker is optimised to the point where if you pick twice the same file (with the same name) you’ll be probably picking the previous cached file, as it only will be cached the first time is picked.
 
 ___
-**Q: How do I know if user cancelled the picker?**
+#### Q: How do I know if user cancelled the picker?
 
 **A:** On `dart:io` devices devices (Android, iOS and Desktop) the `FilePickerResult` will automatically return `null` if user opts to cancel/dismiss the picker.
 
 However, on web, this is currently a limitation and there's no way to know whether the user cancelled it or not because there aren't any events fired from the platform end.
 
 ___
-**Q: How do I access the `path` on Web?**
+#### Q: How do I access the `path` on Web?
 
 **A:** Paths aren't inaccessible from browsers since those provide fake paths. If you want to create a File instance to upload it somewhere, like Firebase Storage, you can do so with the `bytes` directly.
 ```dart
@@ -56,7 +56,7 @@ if (result != null && result.files.isNotEmpty) {
 ```
 Thank you [@devj3ns](https://github.com/miguelpruivo/flutter_file_picker/issues/548#issuecomment-747964051) for providing the example.
 ___
-**Q: How do do I use `withReadStream`?**
+#### Q: How do do I use `withReadStream`?
 
 **A:** If you need to pick a heavy file to upload it somewhere, you can take advantage with `withReadStream` and read it in chunks. Check the example below.
 
@@ -121,7 +121,7 @@ Thank you [@redsolver](https://github.com/miguelpruivo/flutter_file_picker/issue
 
 ___
 
-**Q: When using `file_picker` on macOS or Linux, the dialog does not always get in focus, so there is an extra click to first make the dialog in focus before you can actually choose a file. Can you make the dialog focus automatically or provide a better user experience / UX in general?**
+#### Q: When using `file_picker` on macOS or Linux, the dialog does not always get in focus, so there is an extra click to first make the dialog in focus before you can actually choose a file. Can you make the dialog focus automatically or provide a better user experience / UX in general?
 
 **A:** Unfortunately, `file_picker` for macOS and Linux are based on approaches with limited capabilities. In both cases, it works by executing shell commands (which spawn a separate process to show the dialog). On macOS, we execute a shell command named `osascript`, which can execute _AppleScript_ commands. On Linux, we execute one of the shell commands `qarma`, `zenity`, or `kdialog`, depending on which one is available. This approach limits our capabilities (e.g. we cannot change the language of the file picker dialog, always make it in focus, etc.).
 
