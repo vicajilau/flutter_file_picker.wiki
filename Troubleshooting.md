@@ -118,7 +118,7 @@ This plugin uses [DKImagePickerController](https://github.com/zhangao0086/DKImag
 ____
 
 ### 🐛 Issue:
-I can't pick files of a custom file type (e.g. `csv. Exception: `PlatformException(FilePicker, Unsupported filter. Make sure that you are only using the extension without the dot, (ie., jpg instead of .jpg). This could also have happened because you are using an unsupported file extension. If the problem persists, you may want to consider using FileType.all instead., null, null)`
+I can't pick files of a custom file type (e.g. `db`, `OPML`, etc.). Exception: `PlatformException(FilePicker, Unsupported filter. Make sure that you are only using the extension without the dot, (ie., jpg instead of .jpg). This could also have happened because you are using an unsupported file extension. If the problem persists, you may want to consider using FileType.all instead., null, null)`
 
 ### 🛠 Possible solution:
 This issue might be related to the iOS file management. To get it working with non-natively handled file types, you must declare a [uniform type identifier](https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared_uniform_type_identifiers).
