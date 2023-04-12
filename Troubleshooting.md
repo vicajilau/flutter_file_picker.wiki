@@ -92,7 +92,9 @@ I'm picking a directory through `getDirectoryPath()` but it throws an error or a
 ### 🛠 Possible solution:
 On Android, there are a few directories that can't be picked to be written "manually", one of those, is the downloads folder which may even return just an empty path (`/`).
 ____
+
 # iOS
+
 ### 🐛 Issue:
 I can't build for iOS. There are some OBJC symbol errors on Xcode or any other weird errors that prevent build to succeed.
 
@@ -112,3 +114,41 @@ ____
 I have an issue while picking multiple files from Photos app (gallery)
 ### 🛠 Possible solution:
 This plugin uses [DKImagePickerController](https://github.com/zhangao0086/DKImagePickerController) as sub-dependency for multi picks on Photos app because `ImagePickerController` from iOS SDK doesn't allow it. Thus, any issue directly related to it, should be filed on its official repo.
+
+____
+
+### 🐛 Issue:
+I can't pick files of a custom file type (e.g. `csv. Exception: `PlatformException(FilePicker, Unsupported filter. Make sure that you are only using the extension without the dot, (ie., jpg instead of .jpg). This could also have happened because you are using an unsupported file extension. If the problem persists, you may want to consider using FileType.all instead., null, null)`
+
+### 🛠 Possible solution:
+This issue might be related to the iOS file management. To get it working with non-natively handled file types, you must declare a [uniform type identifier](https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared_uniform_type_identifiers).
+
+**Example to allow picking files with the file extension `OPML`:**
+Add these lines in your `Info.plist` file:
+```xml
+		<key>UTExportedTypeDeclarations</key>
+		<array>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>podcast.opml</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>public.xml</string>
+				</array>
+				<key>UTTypeDescription</key>
+				<string>OPML ( Outline Processor Markup Language) is an XML format for outlines.</string>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>opml</string>
+					</array>
+				</dict>
+			</dict>
+		</array>
+```
+
+1. **UTTypeIdentifier** value will be the value you use in your Flutter core. It seems that the value **MUST** follow the reverse-DNS format (a single segment value like `opml` doesn't work).
+2. **public.filename-extension** is an array of file extensions matching the file type that shall be picked.
+
+Thank you [@Chralu](https://github.com/miguelpruivo/flutter_file_picker/issues/1148#issuecomment-1453498505) for providing this solution.
