@@ -79,5 +79,3 @@ $ flutter config --enable-windows-desktop
 $ flutter config --enable-macos-desktop
 $ flutter config --enable-linux-desktop
 ```
-
-5. All set, just do `hover run` and you should have your app running on Desktop with FilePicker plugin.
