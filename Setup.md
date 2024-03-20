@@ -79,27 +79,5 @@ $ flutter config --enable-windows-desktop
 $ flutter config --enable-macos-desktop
 $ flutter config --enable-linux-desktop
 ```
-You can read more about it [here](https://flutter.dev/desktop).
 
-##  <img src="https://www.pngitem.com/pimgs/m/163-1637897_emblem-png-download-golang-icon-png-transparent-png.png" width="20"/> Desktop with go-flutter (deprecated)
-
-1. Because go-flutter uses Go, you will need to install Go by following [these steps](https://golang.org/doc/install#install).
-2. Then, follow [these instructions](https://github.com/go-flutter-desktop/hover) to install hover on your machine.
-3. Now you should have all set to start with your Flutter desktop project, by following [these instructions](https://github.com/go-flutter-desktop/hover#getting-started-with-an-existing-flutter-project) as well. If for some reason the `hover` commands don't work for you, just make sure you haven't missed anything from the setup.
-4. Go to your `projectName/go/cmd/options.go` and add the following lines
-```
-package main
-
-import (
-	... other imports ....
-	
-      file_picker "github.com/miguelpruivo/flutter_file_picker/go"
-)
-
-var options = []flutter.Option{
-	... other plugins and options ...
-
-	flutter.AddPlugin(&file_picker.FilePickerPlugin{}),
-}
-```
 5. All set, just do `hover run` and you should have your app running on Desktop with FilePicker plugin.
