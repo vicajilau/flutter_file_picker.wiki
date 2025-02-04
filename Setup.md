@@ -79,3 +79,9 @@ $ flutter config --enable-windows-desktop
 $ flutter config --enable-macos-desktop
 $ flutter config --enable-linux-desktop
 ```
+
+##  MacOS
+
+On MacOS it is necessary to enable the "Read" User Selected File entitlement for selecting files and "Read/Write" for saving.
+
+![image](https://github.com/user-attachments/assets/921cc8dd-8fa1-41f0-a924-8aa49d4d3cf5)
