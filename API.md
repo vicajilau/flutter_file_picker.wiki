@@ -33,7 +33,7 @@ This is the main method to pick files and provides all the properties mentioned 
 
 >_**NOTE:** You _must_ use `FileType.custom` when providing `allowedExtensions`, else it will throw an exception._
 
->_**NOTE 2:** On web the `path` will always be `null` as web always use fake paths, you should use the `bytes` instead to retrieve the picked file data._
+>_**NOTE 2:** On web the `path` contains a `Blob` URL, if the `bytes` are provided and not empty. This url should be revoked with `URL.revokeObjectURL` when you no longer need the file contents._
 
 #### Usage example
 
