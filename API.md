@@ -17,6 +17,7 @@ There are a few common parameters that all picking methods support, those are li
 |--------------|--------------------------------------|--------|------|-----|
 |**allowedExtensions**| `List<String>?` | Accepts a list of allowed extensions to be filtered. Eg. `[pdf, jpg]`|All | -|
 |**allowCompression**| `bool` | Defines whether image and/or video files should be compressed automatically by OS when picked. When set, Live Photos will also be converted to static JPEG images. On Android has no effect as it always returns the original or integral file copy. | iOS | `true` |
+|**compressionQuality**| `int` | Defines the compression quality percentage to use when compressing images. This value ranges from 0 (no cmpression) to 100.  | Mobile | `0` |
 |**dialogTitle**|  `String?`| The title to be set on desktop platforms modal dialog. Hasn't any effect on Web or Mobile.| Desktop | `File Picker` |
 |**initialDirectory**|  `String?`| Can be optionally set to an absolute path to specify where the dialog should open. Only supported on Linux, macOS, and Windows. | Desktop | - |
 |**lockParentWindow**| `bool`| If true, then the child window (file picker window) will stay in front of the Flutter window until it is closed (like a modal window). | Desktop (only Windows)| `false`|
