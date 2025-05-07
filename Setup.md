@@ -1,4 +1,4 @@
-## <img src="https://image.flaticon.com/icons/png/512/61/61120.png" width="20"/>  Android 
+## <img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Android_robot.svg" width="20"/>  Android 
 All set, you should be ready to go as long as you concede runtime permissions (included with the plugin)!
 
 Also lately, since Android 11 compatibility was added, you may want to make sure that you're using one of the [compatible gradle](https://github.com/miguelpruivo/flutter_file_picker/wiki/Troubleshooting#-issue) versions or else you may encounter build issues such as `<query>` tag not being recognized.
@@ -6,12 +6,14 @@ Also lately, since Android 11 compatibility was added, you may want to make sure
 **Note:** If your are overriding `onActivityResult` in your **MainActivity**, make sure to call `super.onActivityResult(...)` for unhandled activities. Otherwise picking a file might fail silently.
 
 
-##  <img src="https://www.pngkit.com/png/detail/773-7731320_png-file-svg-ios-apple-icons.png" width="20"/>  iOS
+##  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" width="20"/>  iOS
 Since `1.7.0` sub-dependencies, you will need to add `use_frameworks!` to your `<project root>/ios/Podfile`.
 ```
 target 'Runner' do
   use_frameworks!
 ```
+
+> ✅ **Now supports both CocoaPods and Swift Package Manager (SPM)** for dependency management.
 
 ### Optional permissions
 You can prevent the need for certain permissions by excluding compilation of Media, Audio or Documents picker respectively.
@@ -76,8 +78,35 @@ $ flutter config --enable-macos-desktop
 $ flutter config --enable-linux-desktop
 ```
 
-##  MacOS
+## <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" width="20"/>  MacOS
 
-On MacOS it is necessary to enable the "Read" User Selected File entitlement for selecting files and "Read/Write" for saving.
+> ✅ **Now supports both CocoaPods and Swift Package Manager (SPM)** for dependency management.
+
+To enable file access on macOS, you must configure the appropriate entitlements depending on the operations your app will perform. These entitlements should be added to both:
+
+- macos/Runner/DebugProfile.entitlements
+- macos/Runner/Release.entitlements
+
+### Entitlements for File Access
+Depending on whether your app needs read-only or read/write access to user-selected files, include one of the following keys:
+
+- Read-only access:
+
+```xml
+<key>com.apple.security.files.user-selected.read-only</key>
+<true/>
+```
+
+- Read and write access:
+
+```xml
+<key>com.apple.security.files.user-selected.read-write</key>
+<true/>
+```
+
+These entitlements allow the app to access files selected by the user through the system file picker, either for reading or for both reading and writing.
+
+Alternatively, other way to do this is using Xcode:
 
 ![image](https://github.com/user-attachments/assets/921cc8dd-8fa1-41f0-a924-8aa49d4d3cf5)
+
