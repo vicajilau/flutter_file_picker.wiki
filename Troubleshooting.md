@@ -111,9 +111,15 @@ This is often a dependency resolution issue due to existing caching. If you can'
 ____
 
 ### 🐛 Issue:
+My iOS app stopped building after updating to `12.0.0` or later.
+### 🛠 Possible solution:
+The Darwin implementation now requires iOS `14.0` as the minimum deployment target. Update the iOS deployment target in your Podfile and in Xcode to `14.0` or newer, then reinstall pods and rebuild the project.
+____
+
+### 🐛 Issue:
 I have an issue while picking multiple files from Photos app (gallery)
 ### 🛠 Possible solution:
-This plugin uses [DKImagePickerController](https://github.com/zhangao0086/DKImagePickerController) as sub-dependency for multi picks on Photos app because `ImagePickerController` from iOS SDK doesn't allow it. Thus, any issue directly related to it, should be filed on its official repo.
+The current Darwin implementation uses `PHPickerViewController` and no longer depends on [DKImagePickerController](https://github.com/zhangao0086/DKImagePickerController). If you see multi-pick issues on iOS `14.0` or newer, first verify that your app's deployment target matches the plugin's minimum supported version and then report the issue against `flutter_file_picker`.
 
 ____
 

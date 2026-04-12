@@ -7,20 +7,9 @@ Also lately, since Android 11 compatibility was added, you may want to make sure
 
 
 ##  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" width="20"/>  iOS
-Since `1.7.0` sub-dependencies, you will need to add `use_frameworks!` to your `<project root>/ios/Podfile`.
-```
-target 'Runner' do
-  use_frameworks!
-```
+Since `12.0.0`, iOS requires a minimum deployment target of `14.0` because the plugin now uses the shared Darwin implementation with `PHPickerViewController` and `PHPickerResult`.
 
-> ✅ **Now supports both CocoaPods and Swift Package Manager (SPM)** for dependency management.
-
-### Optional permissions
-You can prevent the need for certain permissions by excluding compilation of Media, Audio or Documents picker respectively.
-This is achieved by including in the file `<project root>/ios/Podfile` the line 
-`Pod::PICKER_MEDIA = false, resp. Pod::PICKER_AUDIO = false, resp. Pod::PICKER_DOCUMENT = false` before the line target `'Runner' do`.
-
-(If you do use a file picker that is included an error will be logged and no dialog is shown.)
+If your project still targets an older iOS version, update the deployment target in both your Podfile and Xcode project settings before building.
 
 Based on the location of the files that you are willing to pick paths, you may need to add some keys to your iOS app's _Info.plist_ file, located in `<project root>/ios/Runner/Info.plist`:
 
@@ -62,7 +51,7 @@ Based on the location of the files that you are willing to pick paths, you may n
    <string>Explain why your app uses photo library</string>
    ```
 
-**Note:** Any iOS version below 11.0, will require an Apple Developer Program account to enable _CloudKit_ and make it possible to use the document picker (which happens when you select `FileType.all`, `FileType.custom` or any other option with `getMultiFilePath()`). You can read more about it [here]( https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/EnablingiCloudandConfiguringCloudKit/EnablingiCloudandConfiguringCloudKit.html).  
+**Note:** Any iOS version below 11.0 used to require an Apple Developer Program account to enable _CloudKit_ and make it possible to use the document picker (which happens when you select `FileType.all`, `FileType.custom` or any other option with `getMultiFilePath()`). Since the current plugin version requires iOS 14.0 or newer, this only applies if you are consulting older releases of the Wiki. You can read more about it [here]( https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/EnablingiCloudandConfiguringCloudKit/EnablingiCloudandConfiguringCloudKit.html).  
 
 ##  <img src="https://cdn.iconscout.com/icon/free/png-512/chrome-37-572954.png" width="20"/>  Web
 
